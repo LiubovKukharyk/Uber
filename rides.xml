@@ -6,17 +6,27 @@
 		<startTime>2025-09-07T14:15:26</startTime>
 		<endTime>2025-09-07T14:45:26</endTime>
 		<passenger>
-			<passengerId>1</passengerId>
+			<id>1</id>
+			<firstName>John</firstName>
+			<lastName>Smith</lastName>
 		</passenger>
 		<driver>
-			<driverId>3</driverId>
+			<id>3</id>
+			<firstName>Michael</firstName>
+			<lastName>Williams</lastName>
 		</driver>
 		<service>
-			<serviceId>1</serviceId>
+			<id>1</id>
+			<optionName>Standard Ride</optionName>
 		</service>
 		<promo>
-			<promoId>0</promoId>
-			<isVoucher>false</isVoucher>
+			<id>1</id>
+			<voucher>false</voucher>
+			<code>WELCOME10</code>
+			<discountPercent>10.0</discountPercent>
+			<discountAmount>NULL</discountAmount>
+			<validUntil>Tue Oct 07 15:15:26 EEST 2025</validUntil>
+			<createdAt>Sun Sep 07 15:15:26 EEST 2025</createdAt>
 		</promo>
 	</ride>
 	<ride>
@@ -25,17 +35,27 @@
 		<startTime>2025-09-07T13:15:26</startTime>
 		<endTime>2025-09-07T14:15:26</endTime>
 		<passenger>
-			<passengerId>2</passengerId>
+			<id>2</id>
+			<firstName>Emily</firstName>
+			<lastName>Johnson</lastName>
 		</passenger>
 		<driver>
-			<driverId>5</driverId>
+			<id>5</id>
+			<firstName>David</firstName>
+			<lastName>Jones</lastName>
 		</driver>
 		<service>
-			<serviceId>2</serviceId>
+			<id>2</id>
+			<optionName>Standard Ride</optionName>
 		</service>
 		<promo>
-			<promoId>0</promoId>
-			<isVoucher>false</isVoucher>
+			<id>2</id>
+			<voucher>false</voucher>
+			<code>RIDE5</code>
+			<discountPercent>5.0</discountPercent>
+			<discountAmount>NULL</discountAmount>
+			<validUntil>Mon Sep 22 15:15:26 EEST 2025</validUntil>
+			<createdAt>Sun Sep 07 15:15:26 EEST 2025</createdAt>
 		</promo>
 	</ride>
 	<ride>
@@ -44,17 +64,27 @@
 		<startTime>2025-09-07T12:15:26</startTime>
 		<endTime>2025-09-07T13:15:26</endTime>
 		<passenger>
-			<passengerId>4</passengerId>
+			<id>4</id>
+			<firstName>Sarah</firstName>
+			<lastName>Brown</lastName>
 		</passenger>
 		<driver>
-			<driverId>9</driverId>
+			<id>9</id>
+			<firstName>Robert</firstName>
+			<lastName>Martinez</lastName>
 		</driver>
 		<service>
-			<serviceId>3</serviceId>
+			<id>3</id>
+			<optionName>Standard Ride</optionName>
 		</service>
 		<promo>
-			<promoId>0</promoId>
-			<isVoucher>false</isVoucher>
+			<id>3</id>
+			<voucher>true</voucher>
+			<code>FREECASH</code>
+			<discountPercent>NULL</discountPercent>
+			<discountAmount>20.0</discountAmount>
+			<validUntil>Wed Sep 17 15:15:26 EEST 2025</validUntil>
+			<createdAt>Sun Sep 07 15:15:26 EEST 2025</createdAt>
 		</promo>
 	</ride>
 	<ride>
@@ -63,17 +93,27 @@
 		<startTime>2025-09-06T15:15:26</startTime>
 		<endTime>2025-09-06T16:15:26</endTime>
 		<passenger>
-			<passengerId>6</passengerId>
+			<id>6</id>
+			<firstName>Olivia</firstName>
+			<lastName>Garcia</lastName>
 		</passenger>
 		<driver>
-			<driverId>3</driverId>
+			<id>3</id>
+			<firstName>Michael</firstName>
+			<lastName>Williams</lastName>
 		</driver>
 		<service>
-			<serviceId>4</serviceId>
+			<id>4</id>
+			<optionName>SUV Ride</optionName>
 		</service>
 		<promo>
-			<promoId>0</promoId>
-			<isVoucher>false</isVoucher>
+			<id>4</id>
+			<voucher>false</voucher>
+			<code>SUMMER15</code>
+			<discountPercent>15.0</discountPercent>
+			<discountAmount>NULL</discountAmount>
+			<validUntil>Thu Nov 06 15:15:26 EET 2025</validUntil>
+			<createdAt>Sun Sep 07 15:15:26 EEST 2025</createdAt>
 		</promo>
 	</ride>
 	<ride>
@@ -82,17 +122,27 @@
 		<startTime>2025-09-05T15:15:26</startTime>
 		<endTime>2025-09-05T16:15:26</endTime>
 		<passenger>
-			<passengerId>10</passengerId>
+			<id>10</id>
+			<firstName>Emma</firstName>
+			<lastName>Wilson</lastName>
 		</passenger>
 		<driver>
-			<driverId>5</driverId>
+			<id>5</id>
+			<firstName>David</firstName>
+			<lastName>Jones</lastName>
 		</driver>
 		<service>
-			<serviceId>5</serviceId>
+			<id>5</id>
+			<optionName>Luxury Ride</optionName>
 		</service>
 		<promo>
-			<promoId>0</promoId>
-			<isVoucher>false</isVoucher>
+			<id>5</id>
+			<voucher>true</voucher>
+			<code>POOL50</code>
+			<discountPercent>NULL</discountPercent>
+			<discountAmount>50.0</discountAmount>
+			<validUntil>Fri Sep 12 15:15:26 EEST 2025</validUntil>
+			<createdAt>Sun Sep 07 15:15:26 EEST 2025</createdAt>
 		</promo>
 	</ride>
 	<ride>
@@ -101,17 +151,27 @@
 		<startTime>2025-09-04T15:15:26</startTime>
 		<endTime>2025-09-04T16:15:26</endTime>
 		<passenger>
-			<passengerId>1</passengerId>
+			<id>1</id>
+			<firstName>John</firstName>
+			<lastName>Smith</lastName>
 		</passenger>
 		<driver>
-			<driverId>9</driverId>
+			<id>9</id>
+			<firstName>Robert</firstName>
+			<lastName>Martinez</lastName>
 		</driver>
 		<service>
-			<serviceId>6</serviceId>
+			<id>6</id>
+			<optionName>Standard Ride</optionName>
 		</service>
 		<promo>
-			<promoId>0</promoId>
-			<isVoucher>false</isVoucher>
+			<id>6</id>
+			<voucher>false</voucher>
+			<code>FOOD20</code>
+			<discountPercent>20.0</discountPercent>
+			<discountAmount>NULL</discountAmount>
+			<validUntil>Thu Oct 02 15:15:26 EEST 2025</validUntil>
+			<createdAt>Sun Sep 07 15:15:26 EEST 2025</createdAt>
 		</promo>
 	</ride>
 	<ride>
@@ -120,17 +180,27 @@
 		<startTime>2025-09-03T15:15:26</startTime>
 		<endTime>2025-09-03T16:15:26</endTime>
 		<passenger>
-			<passengerId>2</passengerId>
+			<id>2</id>
+			<firstName>Emily</firstName>
+			<lastName>Johnson</lastName>
 		</passenger>
 		<driver>
-			<driverId>3</driverId>
+			<id>3</id>
+			<firstName>Michael</firstName>
+			<lastName>Williams</lastName>
 		</driver>
 		<service>
-			<serviceId>7</serviceId>
+			<id>7</id>
+			<optionName>Shared Ride</optionName>
 		</service>
 		<promo>
-			<promoId>0</promoId>
-			<isVoucher>false</isVoucher>
+			<id>7</id>
+			<voucher>true</voucher>
+			<code>BUSINESS100</code>
+			<discountPercent>NULL</discountPercent>
+			<discountAmount>100.0</discountAmount>
+			<validUntil>Sat Dec 06 15:15:26 EET 2025</validUntil>
+			<createdAt>Sun Sep 07 15:15:26 EEST 2025</createdAt>
 		</promo>
 	</ride>
 	<ride>
@@ -139,17 +209,27 @@
 		<startTime>2025-09-02T15:15:26</startTime>
 		<endTime>2025-09-02T16:15:26</endTime>
 		<passenger>
-			<passengerId>4</passengerId>
+			<id>4</id>
+			<firstName>Sarah</firstName>
+			<lastName>Brown</lastName>
 		</passenger>
 		<driver>
-			<driverId>5</driverId>
+			<id>5</id>
+			<firstName>David</firstName>
+			<lastName>Jones</lastName>
 		</driver>
 		<service>
-			<serviceId>8</serviceId>
+			<id>8</id>
+			<optionName>Food Delivery</optionName>
 		</service>
 		<promo>
-			<promoId>0</promoId>
-			<isVoucher>false</isVoucher>
+			<id>8</id>
+			<voucher>false</voucher>
+			<code>NYCRIDE</code>
+			<discountPercent>12.0</discountPercent>
+			<discountAmount>NULL</discountAmount>
+			<validUntil>Sat Sep 27 15:15:26 EEST 2025</validUntil>
+			<createdAt>Sun Sep 07 15:15:26 EEST 2025</createdAt>
 		</promo>
 	</ride>
 	<ride>
@@ -158,17 +238,27 @@
 		<startTime>2025-09-01T15:15:26</startTime>
 		<endTime>2025-09-01T16:15:26</endTime>
 		<passenger>
-			<passengerId>6</passengerId>
+			<id>6</id>
+			<firstName>Olivia</firstName>
+			<lastName>Garcia</lastName>
 		</passenger>
 		<driver>
-			<driverId>9</driverId>
+			<id>9</id>
+			<firstName>Robert</firstName>
+			<lastName>Martinez</lastName>
 		</driver>
 		<service>
-			<serviceId>9</serviceId>
+			<id>9</id>
+			<optionName>Standard Ride</optionName>
 		</service>
 		<promo>
-			<promoId>0</promoId>
-			<isVoucher>false</isVoucher>
+			<id>9</id>
+			<voucher>false</voucher>
+			<code>BLACK25</code>
+			<discountPercent>25.0</discountPercent>
+			<discountAmount>NULL</discountAmount>
+			<validUntil>Fri Oct 17 15:15:26 EEST 2025</validUntil>
+			<createdAt>Sun Sep 07 15:15:26 EEST 2025</createdAt>
 		</promo>
 	</ride>
 	<ride>
@@ -177,17 +267,27 @@
 		<startTime>2025-08-31T15:15:26</startTime>
 		<endTime>2025-08-31T16:15:26</endTime>
 		<passenger>
-			<passengerId>10</passengerId>
+			<id>10</id>
+			<firstName>Emma</firstName>
+			<lastName>Wilson</lastName>
 		</passenger>
 		<driver>
-			<driverId>3</driverId>
+			<id>3</id>
+			<firstName>Michael</firstName>
+			<lastName>Williams</lastName>
 		</driver>
 		<service>
-			<serviceId>10</serviceId>
+			<id>10</id>
+			<optionName>Standard Ride</optionName>
 		</service>
 		<promo>
-			<promoId>0</promoId>
-			<isVoucher>false</isVoucher>
+			<id>10</id>
+			<voucher>false</voucher>
+			<code>WELCOME5</code>
+			<discountPercent>5.0</discountPercent>
+			<discountAmount>NULL</discountAmount>
+			<validUntil>Sun Sep 14 15:15:26 EEST 2025</validUntil>
+			<createdAt>Sun Sep 07 15:15:26 EEST 2025</createdAt>
 		</promo>
 	</ride>
 </rides>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper SYSTEM "mybatis-3-mapper.dtd">
+<mapper namespace="com.solvd.uber.mybatis.mappers.RideMapper">
+
+  <resultMap id="RideMap" type="com.solvd.uber.models.Ride">
+    <id property="id" column="Id"/>
+
+    <result property="startTime" column="start_time"/>
+    <result property="endTime" column="end_time"/>
+    <result property="status" column="status"/>
+
+    <association property="passenger" javaType="com.solvd.uber.models.Person">
+      <id property="id" column="PassengerId"/>
+    </association>
+    <association property="driver" javaType="com.solvd.uber.models.Person">
+      <id property="id" column="DriverId"/>
+    </association>
+    <association property="service" javaType="com.solvd.uber.models.Service">
+      <id property="id" column="ServiceId"/>
+    </association>
+    <association property="promo" javaType="com.solvd.uber.models.Promo">
+      <id property="id" column="promo_id"/>
+    </association>
+  </resultMap>
+
+  <select id="selectById" parameterType="long" resultMap="RideMap">
+    SELECT * FROM Ride WHERE Id=#{id}
+  </select>
+
+  <select id="selectAll" resultMap="RideMap">
+    SELECT * FROM Ride
+  </select>
+
+  <select id="selectByPassengerId" parameterType="long" resultMap="RideMap">
+    SELECT * FROM Ride WHERE PassengerId = #{passengerId}
+  </select>
+
+  <select id="selectByDriverId" parameterType="long" resultMap="RideMap">
+    SELECT * FROM Ride WHERE DriverId = #{driverPersonId}
+  </select>
+
+  <insert id="insert" parameterType="com.solvd.uber.models.Ride" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO Ride(PassengerId, DriverId, ServiceId, promo_id, start_time, end_time, status)
+    VALUES(#{passenger.id}, #{driver.id}, #{service.id}, #{promo.id}, #{startTime}, #{endTime}, #{status})
+  </insert>
+
+  <update id="update" parameterType="com.solvd.uber.models.Ride">
+    UPDATE Ride
+    SET PassengerId=#{passenger.id}, DriverId=#{driver.id}, ServiceId=#{service.id}, promo_id=#{promo.id},
+        start_time=#{startTime}, end_time=#{endTime}, status=#{status}
+    WHERE Id=#{id}
+  </update>
+
+  <update id="acceptRide">
+    UPDATE Ride SET DriverId=#{driverPersonId}, status='ACCEPTED', start_time=NOW() WHERE Id=#{rideId}
+  </update>
+
+  <update id="completeRide">
+    UPDATE Ride SET status='COMPLETED', end_time=NOW() WHERE Id=#{rideId}
+  </update>
+
+  <delete id="delete" parameterType="long">
+    DELETE FROM Ride WHERE Id=#{id}
+  </delete>
+
+</mapper>

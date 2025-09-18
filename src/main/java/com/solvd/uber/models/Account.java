@@ -52,4 +52,9 @@ public class Account {
 		else throw new IllegalArgumentException ("Invalid account type");
 		
 	}
+
+	public void setBusiness(boolean b) {
+		// TODO Auto-generated method stub
+		
+	}
 }
