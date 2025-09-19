@@ -17,7 +17,7 @@ public class FindCarService implements IFindCarService {
         this.vehicleDAO = Objects.requireNonNull(vehicleDAO);
     }
 
-    public List<Vehicle> findByOwner(long ownerPersonId) {
+    public List<Vehicle> findByDriver(long ownerPersonId) {
         if (ownerPersonId <= 0) return Collections.emptyList();
         return vehicleDAO.findByOwnerId(ownerPersonId);
     }
