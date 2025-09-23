@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper SYSTEM "mybatis-3-mapper.dtd">
+<mapper namespace="com.solvd.uber.mybatis.mappers.VehicleMapper">
+
+  <resultMap id="VehicleMap" type="com.solvd.uber.models.Vehicle">
+    <id property="id" column="Id"/>
+    <result property="brand" column="brand"/>
+    <result property="modelName" column="model_name"/>
+    <result property="year" column="year"/>
+    <result property="plateNumber" column="plate_number"/>
+    <association property="owner" javaType="com.solvd.uber.models.Person">
+      <id property="id" column="owner_id"/>
+    </association>
+  </resultMap>
+
+  <select id="selectById" parameterType="long" resultMap="VehicleMap">
+    SELECT * FROM Vehicle WHERE Id=#{id}
+  </select>
+
+  <select id="selectAll" resultMap="VehicleMap">
+    SELECT * FROM Vehicle
+  </select>
+
+  <select id="findByOwnerId" parameterType="long" resultMap="VehicleMap">
+    SELECT * FROM Vehicle WHERE owner_id = #{ownerPersonId}
+  </select>
+
+  <select id="findByBrandModel" resultMap="VehicleMap">
+    SELECT * FROM Vehicle
+    WHERE (#{brand} IS NULL OR brand = #{brand})
+      AND (#{model} IS NULL OR model_name = #{model})
+  </select>
+
+  <insert id="insert" parameterType="com.solvd.uber.models.Vehicle" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO Vehicle(owner_id, brand, model_name, year, plate_number)
+    VALUES(#{owner.id}, #{brand}, #{modelName}, #{year}, #{plateNumber})
+  </insert>
+
+  <update id="update" parameterType="com.solvd.uber.models.Vehicle">
+    UPDATE Vehicle
+    SET owner_id=#{owner.id}, brand=#{brand}, model_name=#{modelName}, year=#{year}, plate_number=#{plateNumber}
+    WHERE Id=#{id}
+  </update>
+
+  <delete id="delete" parameterType="long">
+    DELETE FROM Vehicle WHERE Id=#{id}
+  </delete>
+
+</mapper>

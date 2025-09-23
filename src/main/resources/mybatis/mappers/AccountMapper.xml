@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper SYSTEM "mybatis-3-mapper.dtd">
+<mapper namespace="com.solvd.uber.mybatis.mappers.AccountMapper">
+
+  <resultMap id="AccountMap" type="com.solvd.uber.models.Account">
+    <id property="id" column="Id"/>
+    <result property="business" column="is_business"/>
+    <result property="companyName" column="company_name"/>
+    <result property="createdAt" column="created_at"/>
+    <association property="person" javaType="com.solvd.uber.models.Person">
+      <id property="id" column="person_id"/>
+    </association>
+  </resultMap>
+
+  <select id="selectById" parameterType="long" resultMap="AccountMap">
+    SELECT Id, person_id, is_business, company_name, created_at
+    FROM Account WHERE Id = #{id}
+  </select>
+
+  <select id="selectAll" resultMap="AccountMap">
+    SELECT Id, person_id, is_business, company_name, created_at FROM Account
+  </select>
+
+  <select id="selectByPersonId" parameterType="long" resultMap="AccountMap">
+    SELECT Id, person_id, is_business, company_name, created_at
+    FROM Account WHERE person_id = #{personId}
+  </select>
+
+  <insert id="insert" parameterType="com.solvd.uber.models.Account" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO Account(person_id, is_business, company_name, created_at)
+    VALUES(#{person.id}, #{business}, #{companyName}, #{createdAt})
+  </insert>
+
+  <update id="update" parameterType="com.solvd.uber.models.Account">
+    UPDATE Account
+    SET person_id=#{person.id}, is_business=#{business}, company_name=#{companyName}, created_at=#{createdAt}
+    WHERE Id=#{id}
+  </update>
+
+  <delete id="delete" parameterType="long">
+    DELETE FROM Account WHERE Id=#{id}
+  </delete>
+
+</mapper>
+

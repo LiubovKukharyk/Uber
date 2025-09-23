@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper SYSTEM "mybatis-3-mapper.dtd">
+<mapper namespace="com.solvd.uber.mybatis.mappers.PromoMapper">
+  <resultMap id="PromoMap" type="com.solvd.uber.models.Promo">
+    <id property="id" column="Id"/>
+    <result property="code" column="code"/>
+    <result property="voucher" column="isVoucher"/>
+    <result property="discountPercent" column="discount_percent"/>
+    <result property="discountAmount" column="discount_amount"/>
+    <result property="validUntil" column="valid_until"/>
+    <result property="createdAt" column="created_at"/>
+  </resultMap>
+
+  <select id="selectById" parameterType="long" resultMap="PromoMap">
+    SELECT * FROM Promo WHERE Id=#{id}
+  </select>
+
+  <select id="selectAll" resultMap="PromoMap">
+    SELECT * FROM Promo
+  </select>
+
+  <insert id="insert" parameterType="com.solvd.uber.models.Promo" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO Promo(code, isVoucher, discount_percent, discount_amount, valid_until, created_at)
+    VALUES(#{code}, #{voucher}, #{discountPercent}, #{discountAmount}, #{validUntil}, #{createdAt})
+  </insert>
+
+  <update id="update" parameterType="com.solvd.uber.models.Promo">
+    UPDATE Promo
+    SET code=#{code}, isVoucher=#{voucher}, discount_percent=#{discountPercent}, discount_amount=#{discountAmount},
+        valid_until=#{validUntil}, created_at=#{createdAt}
+    WHERE Id=#{id}
+  </update>
+
+  <delete id="delete" parameterType="long">
+    DELETE FROM Promo WHERE Id=#{id}
+  </delete>
+</mapper>

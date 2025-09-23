@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper SYSTEM "mybatis-3-mapper.dtd">
+<mapper namespace="com.solvd.uber.mybatis.mappers.ServiceMapper">
+  <resultMap id="ServiceMap" type="com.solvd.uber.models.Service">
+    <id property="id" column="Id"/>
+    <result property="optionName" column="option_name"/>
+  </resultMap>
+
+  <select id="selectById" parameterType="long" resultMap="ServiceMap">
+    SELECT Id, option_name FROM Service WHERE Id = #{id}
+  </select>
+
+  <select id="selectAll" resultMap="ServiceMap">
+    SELECT Id, option_name FROM Service
+  </select>
+
+  <insert id="insert" parameterType="com.solvd.uber.models.Service" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO Service(option_name) VALUES(#{optionName})
+  </insert>
+
+  <update id="update" parameterType="com.solvd.uber.models.Service">
+    UPDATE Service SET option_name=#{optionName} WHERE Id=#{id}
+  </update>
+
+  <delete id="delete" parameterType="long">
+    DELETE FROM Service WHERE Id=#{id}
+  </delete>
+</mapper>
